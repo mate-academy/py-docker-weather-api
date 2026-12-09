@@ -36,4 +36,6 @@ So in this task requirements are next:
 ```docker pull test_user/weather```
 </details>
 
+COMMAND=`docker pull kostiantynfirst/docker-weather-api`
+
 ### Note: Check your code using this [checklist](checklist.md) before pushing your solution.

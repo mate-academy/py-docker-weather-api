@@ -6,3 +6,8 @@
 venv/
 .pytest_cache/
 **__pycache__/
+Dockerfile
+.dockerignore
+README.md
+checklist.md
+result.png

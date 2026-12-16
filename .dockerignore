@@ -1,0 +1,13 @@
+.git
+.github
+.idea
+.vscode
+venv
+**/__pycache__
+.env
+*.png
+README.md
+checklist.md
+requirements.txt
+.flake8
+.gitignore

@@ -5,18 +5,19 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+URL = "https://api.weatherapi.com/v1/current.json"
+CITY = "Paris"
+
 
 def get_weather() -> None:
-    city = os.getenv("FORECAST_CITY", "Paris")
-    api_key = os.getenv.get("FORECAST_API_KEY")
-    url = os.getenv("FORECAST_URL")
+    api_key = os.getenv("API_KEY")
 
     if not api_key:
-        raise RuntimeError("FORECAST_API_KEY environment variable is not set")
+        raise RuntimeError("API_KEY environment variable is not set")
 
     response = requests.get(
-        url,
-        params={"key": api_key, "q": city},
+        URL,
+        params={"key": api_key, "q": CITY},
         timeout=10,
     )
     response.raise_for_status()
@@ -26,9 +27,11 @@ def get_weather() -> None:
     current = forecast["current"]
 
     print(
-        f"{location['name']}/{location['country']}"
-        f"Weather: {current['temp_c']} °C"
-        f"Condition: {current['condition']['text']}"
+        f"Performing request to Weather API for city {CITY}...\n"
+        f"{location['name']}/{location['country']} "
+        f"{location['localtime']} "
+        f"Weather: {current['temp_c']} °C, "
+        f"{current['condition']['text']}"
     )
 
 

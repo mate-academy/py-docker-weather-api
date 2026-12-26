@@ -3,16 +3,16 @@ import requests
 
 
 def get_weather() -> None:
-    API_KEY = os.getenv("API_KEY")
+    api_key = os.getenv("API_KEY")
 
-    if not API_KEY:
+    if not api_key:
         raise ValueError("API_KEY environment variable is not set")
 
-    URL = "https://api.weatherapi.com/v1/current.json"
+    url = "https://api.weatherapi.com/v1/current.json"
 
-    params = {"key": API_KEY, "q": "Paris"}
+    params = {"key": api_key, "q": "Paris"}
 
-    response = requests.get(URL, params=params)
+    response = requests.get(url, params=params)
     response.raise_for_status()
 
     data = response.json()

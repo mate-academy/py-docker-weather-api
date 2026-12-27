@@ -5,6 +5,7 @@ import requests
 URL = "https://api.weatherapi.com/v1/current.json"
 CITY = "Paris"
 
+
 def get_weather() -> None:
     api_key = os.getenv("API_KEY")
     if not api_key:
@@ -22,10 +23,11 @@ def get_weather() -> None:
     current = data["current"]
 
     print(
-        f"{location["name"]}, {location["country"]} "
-        f"{location["localtime"]} "
-        f"{current["temp_c"]}°C, {current["condition"]["text"]}"
+        f"{location['name']}, {location['country']} "
+        f"{location['localtime']} "
+        f"{current['temp_c']}°C, {current['condition']['text']}"
     )
+
 
 if __name__ == "__main__":
     get_weather()

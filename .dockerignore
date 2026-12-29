@@ -1,0 +1,7 @@
+# Ignore everything except what the image needs
+*
+!app/
+!requirements-prod.txt
+
+**/__pycache__/
+**/*.pyc
